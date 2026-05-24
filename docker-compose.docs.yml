@@ -1,0 +1,17 @@
+services:
+  docs:
+    image: restaurant_inventory_system_local_docs
+    container_name: restaurant_inventory_system_local_docs
+    build:
+      context: .
+      dockerfile: ./compose/local/docs/Dockerfile
+    env_file:
+      - ./.envs/.local/.django
+    volumes:
+      - /app/.venv
+      - ./docs:/docs:z
+      - ./config:/app/config:z
+      - ./restaurant_inventory_system:/app/restaurant_inventory_system:z
+    ports:
+      - '9000:9000'
+    command: /start-docs
